@@ -1,0 +1,50 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+
+.cell {
+  list-style: none;
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+  padding: var(--space-4) var(--space-6);
+  display: grid;
+  gap: 2px;
+}
+
+.place {
+  font-size: var(--text-sm);
+  color: var(--ice-dim);
+}
+
+.month {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  font-size: var(--text-lg);
+  text-decoration: underline;
+  text-decoration-color: var(--ice-faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.month:hover,
+.month:focus-visible {
+  text-decoration-color: var(--aurora);
+}
+
+.odds {
+  color: var(--aurora-deep);
+}
+
+.year {
+  font-size: var(--text-sm);
+}
+
+.year a {
+  color: var(--ice-faint);
+}

@@ -1,0 +1,70 @@
+.rows {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-2);
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+  padding: var(--space-4) var(--space-6);
+}
+
+.name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+}
+
+.name:hover,
+.name:focus-visible {
+  text-decoration: underline;
+}
+
+.months {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.chip {
+  display: inline-grid;
+  justify-items: center;
+  min-width: 3.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-tile-hover);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  text-decoration: none;
+  transition: transform var(--duration-tile) var(--ease-tile);
+}
+
+.chip:hover,
+.chip:focus-visible {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip:hover,
+  .chip:focus-visible {
+    transform: none;
+  }
+}
+
+.month {
+  color: var(--ice);
+}
+
+.odds {
+  color: var(--ice-faint);
+  font-variant-numeric: tabular-nums;
+}

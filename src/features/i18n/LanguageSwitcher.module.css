@@ -1,0 +1,126 @@
+/* The menu anchors to the nearest positioned ancestor: the .site-tools wrapper on
+   desktop (end-aligned under the pill), the whole .site-header on mobile, where it
+   spans the header width so it can't hang off-screen. */
+.switcher {
+  font-size: var(--text-sm);
+}
+
+.switcher summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--ice-dim);
+  cursor: pointer;
+  user-select: none;
+  letter-spacing: 0.04em;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.switcher summary::-webkit-details-marker {
+  display: none;
+}
+
+.switcher summary:hover,
+.switcher summary:focus-visible,
+.switcher[open] summary {
+  color: var(--ice);
+  background: rgb(255 255 255 / 0.14);
+}
+
+.globe {
+  color: var(--aurora);
+}
+
+.nameShort {
+  display: none;
+}
+
+/* Small phones and mid-width headers: the globe plus "EN" keeps the header
+   on one line. */
+@media (max-width: 26rem), (min-width: 48rem) and (max-width: 63.9375rem) {
+  .nameFull {
+    display: none;
+  }
+
+  .nameShort {
+    display: inline;
+  }
+}
+
+.caret {
+  font-size: 0.65em;
+  color: var(--ice-faint);
+}
+
+.switcher[open] .nameShort {
+  display: none;
+}
+
+/* Small phones and mid-width headers: the globe plus "EN" keeps the header
+   on one line. */
+@media (max-width: 26rem), (min-width: 48rem) and (max-width: 63.9375rem) {
+  .nameFull {
+    display: none;
+  }
+
+  .nameShort {
+    display: inline;
+  }
+}
+
+.caret {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 30;
+  display: grid;
+  min-width: 10.5rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-inset);
+  /* Near-opaque: the menu can open over busy content. */
+  background: rgb(15 20 38 / 0.9);
+  backdrop-filter: var(--glass-filter);
+}
+
+@media (max-width: 47.9375rem) {
+  .menu {
+    inset-inline: var(--page-gutter);
+    grid-template-columns: repeat(2, 1fr);
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+
+.menu a {
+  padding: 0.35rem var(--space-3);
+  border-radius: calc(var(--radius-inset) - var(--space-2));
+  color: var(--ice-dim);
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--ice);
+}
+
+.current {
+  color: var(--ice);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.current::after {
+  content: ' ✓';
+  color: var(--aurora);
+}

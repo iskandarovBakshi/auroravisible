@@ -1,0 +1,386 @@
+@import '../../styles/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--night-900);
+  background-image: radial-gradient(
+      ellipse 120% 60% at 50% -10%,
+      #16203e 0%,
+      transparent 60%
+    );
+  color: var(--ice);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-sans);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--ice);
+  text-decoration-color: var(--ice-faint);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  text-decoration-color: var(--aurora);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Direction glyphs (‹ ›) point the reading way in RTL locales. */
+[dir='rtl'] .flip-rtl {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Page-level titles only; h1s inside cards (verdict panel, storm hero) keep the
+   card's own alignment. */
+main > section > h1,
+main > section > h1 + p,
+main > h1,
+main > h1 + p {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.page {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+}
+
+.wordmark svg {
+  flex: none;
+  margin-top: -2px;
+}
+
+.wordmark em {
+  font-style: normal;
+  color: var(--aurora);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  margin-inline-start: auto;
+  font-size: var(--text-sm);
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--ice-dim);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-nav a:hover {
+  color: var(--ice);
+}
+
+.nav-icon {
+  flex: none;
+  font-size: 1.15em;
+  color: var(--ice-faint);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-nav a:hover .nav-icon,
+.site-nav a[aria-current='page'] .nav-icon {
+  color: var(--aurora);
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--ice);
+}
+
+/* Wide screens show full labels; the short tab words are for the mobile bar
+   and for mid-width headers, where six full labels would wrap. */
+.nav-tab-label {
+  display: none;
+}
+
+@media (min-width: 48rem) and (max-width: 79.9375rem) {
+  .site-nav {
+    column-gap: var(--space-4);
+  }
+
+  .nav-label,
+  .site-nav a.nav-desktop-only {
+    display: none;
+  }
+
+  .nav-tab-label {
+    display: inline;
+  }
+}
+
+.site-tools {
+  position: relative; /* anchors the language switcher dropdown on desktop */
+}
+
+/* Desktop: a sticky glass bar, full-bleed while its content keeps the page
+   column. The glass fades in as the page scrolls so the illustration behind
+   the header stays clear at the top. */
+@media (min-width: 48rem) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    max-width: none;
+    padding-block: var(--space-4);
+    padding-inline: max(
+      var(--page-gutter),
+      calc((100% - var(--page-max)) / 2 + var(--page-gutter))
+    );
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-filter);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: header-glass linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 6rem;
+    }
+  }
+}
+
+
+/* Glass on the header itself: a pseudo-element behind the content has no
+   backdrop to blur inside the header's stacking context. */
+@keyframes header-glass {
+  from {
+    background-color: transparent;
+    /* Same function list as --glass-filter, so it interpolates. */
+    backdrop-filter: saturate(100%) blur(0);
+    border-bottom-color: transparent;
+  }
+}
+
+/* Mobile: links move to a bottom tab bar so the header is one short row. */
+@media (max-width: 47.9375rem) {
+  body {
+    padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  }
+
+  .site-header {
+    position: relative; /* switcher menu spans the header width */
+    flex-wrap: nowrap;
+    padding-block: var(--space-4);
+  }
+
+  .site-tools {
+    position: static;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-filter);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .site-nav a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: var(--tabbar-height);
+  }
+
+  .site-nav a.nav-desktop-only {
+    display: none;
+  }
+
+  .site-nav a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 30%;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--aurora);
+  }
+
+  .nav-icon {
+    font-size: 1.35rem;
+    color: inherit;
+  }
+
+  /* Tabs carry a short word under the icon: icons alone are guesswork. */
+  .nav-label {
+    display: none;
+  }
+
+  .nav-tab-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.68rem;
+    line-height: 1.1;
+  }
+
+  .site-nav a:active {
+    color: var(--ice);
+    background: var(--night-800);
+  }
+
+  .site-nav a:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.site-footer {
+  margin-top: var(--space-section);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--hairline);
+  color: var(--ice-faint);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.site-footer p {
+  max-width: none;
+}
+
+.site-footer a {
+  color: var(--ice-dim);
+}
+
+.trustpilot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: var(--space-2);
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: #00b67a; /* Trustpilot green */
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.site-footer a.trustpilot-btn {
+  color: #ffffff;
+}
+
+.trustpilot-btn:hover,
+.trustpilot-btn:focus-visible {
+  background: #00a06c;
+  text-decoration: none;
+}
+
+.trustpilot-star {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  background: #ffffff;
+  color: #00b67a;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+section {
+  margin-block: var(--space-section);
+}
+
+
+/* The first section sits right under the header — no need for the
+   full section gap on top; keeps the board above the fold. */
+main > section:first-of-type,
+main > :first-child section:first-of-type {
+  margin-top: var(--space-8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

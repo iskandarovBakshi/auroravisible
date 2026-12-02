@@ -1,0 +1,55 @@
+.verdict {
+  font-size: var(--text-lg);
+  color: var(--ice);
+  max-width: 44rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-6);
+}
+
+.stat {
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+  padding: var(--space-4) var(--space-6);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.statValue {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  font-size: var(--text-xl);
+  color: var(--aurora-deep);
+}
+
+.statLabel {
+  font-size: var(--text-sm);
+  color: var(--ice-faint);
+}
+
+.monthNav {
+  margin-top: var(--space-4);
+  color: var(--ice-faint);
+}
+
+.elsewhere {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-2);
+}
+
+.elsewhere li {
+  list-style: none;
+}
+
+.elsewhereOdds {
+  color: var(--ice-faint);
+  font-size: var(--text-sm);
+}

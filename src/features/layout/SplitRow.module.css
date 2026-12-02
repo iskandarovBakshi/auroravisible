@@ -1,0 +1,25 @@
+.row {
+  display: grid;
+  gap: var(--space-section);
+  margin-block: var(--space-section);
+}
+
+/* The row owns the vertical rhythm; its sections must not add their own. */
+.row > section {
+  margin-block: 0;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
+}
+
+.subtitle {
+  margin: var(--space-1) 0 var(--space-6);
+  font-size: var(--text-base);
+  color: var(--ice-dim);
+}

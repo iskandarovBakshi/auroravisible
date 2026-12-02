@@ -1,0 +1,873 @@
+{
+ "generated": "2026-10-24",
+ "kpYears": [
+  1996,
+  2025
+ ],
+ "cloudYears": [
+  2015,
+  2024
+ ],
+ "destinations": {
+  "tromso": [
+   {
+    "month": 1,
+    "odds": 32,
+    "pKp": 0.947,
+    "pClear": 0.342,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 2,
+    "odds": 27,
+    "pKp": 0.979,
+    "pClear": 0.272,
+    "avgDarkHours": 11.8
+   },
+   {
+    "month": 3,
+    "odds": 29,
+    "pKp": 0.97,
+    "pClear": 0.294,
+    "avgDarkHours": 8.3
+   },
+   {
+    "month": 4,
+    "odds": 15,
+    "pKp": 0.973,
+    "pClear": 0.15,
+    "avgDarkHours": 1.7
+   },
+   {
+    "month": 5,
+    "odds": 0,
+    "pKp": 0.97,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.966,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.961,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 3,
+    "pKp": 0.977,
+    "pClear": 0.026,
+    "avgDarkHours": 0.3
+   },
+   {
+    "month": 9,
+    "odds": 28,
+    "pKp": 0.97,
+    "pClear": 0.29,
+    "avgDarkHours": 6.5
+   },
+   {
+    "month": 10,
+    "odds": 33,
+    "pKp": 0.948,
+    "pClear": 0.352,
+    "avgDarkHours": 11
+   },
+   {
+    "month": 11,
+    "odds": 26,
+    "pKp": 0.928,
+    "pClear": 0.277,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 12,
+    "odds": 21,
+    "pKp": 0.905,
+    "pClear": 0.235,
+    "avgDarkHours": 12
+   }
+  ],
+  "yellowknife": [
+   {
+    "month": 1,
+    "odds": 54,
+    "pKp": 0.982,
+    "pClear": 0.548,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 2,
+    "odds": 65,
+    "pKp": 0.994,
+    "pClear": 0.654,
+    "avgDarkHours": 11.3
+   },
+   {
+    "month": 3,
+    "odds": 61,
+    "pKp": 0.992,
+    "pClear": 0.61,
+    "avgDarkHours": 9.1
+   },
+   {
+    "month": 4,
+    "odds": 59,
+    "pKp": 0.993,
+    "pClear": 0.59,
+    "avgDarkHours": 5.4
+   },
+   {
+    "month": 5,
+    "odds": 10,
+    "pKp": 0.994,
+    "pClear": 0.1,
+    "avgDarkHours": 0.4
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.996,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.994,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 50,
+    "pKp": 0.997,
+    "pClear": 0.503,
+    "avgDarkHours": 3.7
+   },
+   {
+    "month": 9,
+    "odds": 59,
+    "pKp": 0.989,
+    "pClear": 0.6,
+    "avgDarkHours": 8.1
+   },
+   {
+    "month": 10,
+    "odds": 41,
+    "pKp": 0.986,
+    "pClear": 0.413,
+    "avgDarkHours": 10.3
+   },
+   {
+    "month": 11,
+    "odds": 35,
+    "pKp": 0.976,
+    "pClear": 0.363,
+    "avgDarkHours": 11.9
+   },
+   {
+    "month": 12,
+    "odds": 47,
+    "pKp": 0.955,
+    "pClear": 0.487,
+    "avgDarkHours": 12
+   }
+  ],
+  "abisko": [
+   {
+    "month": 1,
+    "odds": 18,
+    "pKp": 0.846,
+    "pClear": 0.21,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 2,
+    "odds": 20,
+    "pKp": 0.902,
+    "pClear": 0.223,
+    "avgDarkHours": 11.8
+   },
+   {
+    "month": 3,
+    "odds": 26,
+    "pKp": 0.909,
+    "pClear": 0.284,
+    "avgDarkHours": 8.5
+   },
+   {
+    "month": 4,
+    "odds": 13,
+    "pKp": 0.886,
+    "pClear": 0.15,
+    "avgDarkHours": 2.4
+   },
+   {
+    "month": 5,
+    "odds": 0,
+    "pKp": 0.829,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.816,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.812,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 6,
+    "pKp": 0.849,
+    "pClear": 0.065,
+    "avgDarkHours": 0.7
+   },
+   {
+    "month": 9,
+    "odds": 22,
+    "pKp": 0.887,
+    "pClear": 0.243,
+    "avgDarkHours": 6.9
+   },
+   {
+    "month": 10,
+    "odds": 16,
+    "pKp": 0.848,
+    "pClear": 0.184,
+    "avgDarkHours": 11
+   },
+   {
+    "month": 11,
+    "odds": 13,
+    "pKp": 0.806,
+    "pClear": 0.16,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 12,
+    "odds": 13,
+    "pKp": 0.778,
+    "pClear": 0.167,
+    "avgDarkHours": 12
+   }
+  ],
+  "fairbanks": [
+   {
+    "month": 1,
+    "odds": 53,
+    "pKp": 0.785,
+    "pClear": 0.681,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 2,
+    "odds": 50,
+    "pKp": 0.829,
+    "pClear": 0.601,
+    "avgDarkHours": 11.1
+   },
+   {
+    "month": 3,
+    "odds": 45,
+    "pKp": 0.846,
+    "pClear": 0.535,
+    "avgDarkHours": 8.8
+   },
+   {
+    "month": 4,
+    "odds": 42,
+    "pKp": 0.817,
+    "pClear": 0.513,
+    "avgDarkHours": 4.2
+   },
+   {
+    "month": 5,
+    "odds": 0,
+    "pKp": 0.741,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.724,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.711,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 13,
+    "pKp": 0.794,
+    "pClear": 0.168,
+    "avgDarkHours": 2.4
+   },
+   {
+    "month": 9,
+    "odds": 36,
+    "pKp": 0.828,
+    "pClear": 0.433,
+    "avgDarkHours": 7.7
+   },
+   {
+    "month": 10,
+    "odds": 39,
+    "pKp": 0.782,
+    "pClear": 0.503,
+    "avgDarkHours": 10.1
+   },
+   {
+    "month": 11,
+    "odds": 35,
+    "pKp": 0.744,
+    "pClear": 0.47,
+    "avgDarkHours": 11.9
+   },
+   {
+    "month": 12,
+    "odds": 37,
+    "pKp": 0.697,
+    "pClear": 0.532,
+    "avgDarkHours": 12
+   }
+  ],
+  "saariselka": [
+   {
+    "month": 1,
+    "odds": 22,
+    "pKp": 0.785,
+    "pClear": 0.277,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 2,
+    "odds": 25,
+    "pKp": 0.829,
+    "pClear": 0.297,
+    "avgDarkHours": 11.7
+   },
+   {
+    "month": 3,
+    "odds": 43,
+    "pKp": 0.846,
+    "pClear": 0.513,
+    "avgDarkHours": 8.5
+   },
+   {
+    "month": 4,
+    "odds": 17,
+    "pKp": 0.817,
+    "pClear": 0.213,
+    "avgDarkHours": 2.3
+   },
+   {
+    "month": 5,
+    "odds": 0,
+    "pKp": 0.741,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.724,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.711,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 8,
+    "pKp": 0.794,
+    "pClear": 0.1,
+    "avgDarkHours": 0.7
+   },
+   {
+    "month": 9,
+    "odds": 28,
+    "pKp": 0.828,
+    "pClear": 0.333,
+    "avgDarkHours": 6.9
+   },
+   {
+    "month": 10,
+    "odds": 27,
+    "pKp": 0.782,
+    "pClear": 0.345,
+    "avgDarkHours": 10.8
+   },
+   {
+    "month": 11,
+    "odds": 18,
+    "pKp": 0.744,
+    "pClear": 0.247,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 12,
+    "odds": 17,
+    "pKp": 0.697,
+    "pClear": 0.251,
+    "avgDarkHours": 12
+   }
+  ],
+  "levi": [
+   {
+    "month": 1,
+    "odds": 27,
+    "pKp": 0.785,
+    "pClear": 0.345,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 2,
+    "odds": 29,
+    "pKp": 0.829,
+    "pClear": 0.346,
+    "avgDarkHours": 11.6
+   },
+   {
+    "month": 3,
+    "odds": 43,
+    "pKp": 0.846,
+    "pClear": 0.513,
+    "avgDarkHours": 8.7
+   },
+   {
+    "month": 4,
+    "odds": 23,
+    "pKp": 0.817,
+    "pClear": 0.283,
+    "avgDarkHours": 2.6
+   },
+   {
+    "month": 5,
+    "odds": 0,
+    "pKp": 0.741,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.724,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.711,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 12,
+    "pKp": 0.794,
+    "pClear": 0.145,
+    "avgDarkHours": 0.9
+   },
+   {
+    "month": 9,
+    "odds": 34,
+    "pKp": 0.828,
+    "pClear": 0.41,
+    "avgDarkHours": 7.1
+   },
+   {
+    "month": 10,
+    "odds": 29,
+    "pKp": 0.782,
+    "pClear": 0.368,
+    "avgDarkHours": 10.7
+   },
+   {
+    "month": 11,
+    "odds": 22,
+    "pKp": 0.744,
+    "pClear": 0.29,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 12,
+    "odds": 20,
+    "pKp": 0.697,
+    "pClear": 0.283,
+    "avgDarkHours": 12
+   }
+  ],
+  "lofoten": [
+   {
+    "month": 1,
+    "odds": 28,
+    "pKp": 0.785,
+    "pClear": 0.361,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 2,
+    "odds": 34,
+    "pKp": 0.829,
+    "pClear": 0.406,
+    "avgDarkHours": 11.8
+   },
+   {
+    "month": 3,
+    "odds": 36,
+    "pKp": 0.846,
+    "pClear": 0.429,
+    "avgDarkHours": 8.5
+   },
+   {
+    "month": 4,
+    "odds": 19,
+    "pKp": 0.817,
+    "pClear": 0.233,
+    "avgDarkHours": 2.4
+   },
+   {
+    "month": 5,
+    "odds": 0,
+    "pKp": 0.741,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.724,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.711,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 6,
+    "pKp": 0.794,
+    "pClear": 0.071,
+    "avgDarkHours": 0.8
+   },
+   {
+    "month": 9,
+    "odds": 33,
+    "pKp": 0.828,
+    "pClear": 0.403,
+    "avgDarkHours": 6.9
+   },
+   {
+    "month": 10,
+    "odds": 36,
+    "pKp": 0.782,
+    "pClear": 0.455,
+    "avgDarkHours": 10.9
+   },
+   {
+    "month": 11,
+    "odds": 30,
+    "pKp": 0.744,
+    "pClear": 0.4,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 12,
+    "odds": 27,
+    "pKp": 0.697,
+    "pClear": 0.383,
+    "avgDarkHours": 12
+   }
+  ],
+  "reykjavik": [
+   {
+    "month": 1,
+    "odds": 32,
+    "pKp": 0.785,
+    "pClear": 0.403,
+    "avgDarkHours": 11.7
+   },
+   {
+    "month": 2,
+    "odds": 30,
+    "pKp": 0.829,
+    "pClear": 0.36,
+    "avgDarkHours": 10.5
+   },
+   {
+    "month": 3,
+    "odds": 29,
+    "pKp": 0.846,
+    "pClear": 0.348,
+    "avgDarkHours": 8.8
+   },
+   {
+    "month": 4,
+    "odds": 24,
+    "pKp": 0.817,
+    "pClear": 0.297,
+    "avgDarkHours": 4.8
+   },
+   {
+    "month": 5,
+    "odds": 0,
+    "pKp": 0.741,
+    "pClear": 0.003,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.724,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.711,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 16,
+    "pKp": 0.794,
+    "pClear": 0.206,
+    "avgDarkHours": 2.7
+   },
+   {
+    "month": 9,
+    "odds": 31,
+    "pKp": 0.828,
+    "pClear": 0.377,
+    "avgDarkHours": 7.9
+   },
+   {
+    "month": 10,
+    "odds": 29,
+    "pKp": 0.782,
+    "pClear": 0.365,
+    "avgDarkHours": 10.5
+   },
+   {
+    "month": 11,
+    "odds": 31,
+    "pKp": 0.744,
+    "pClear": 0.413,
+    "avgDarkHours": 11.8
+   },
+   {
+    "month": 12,
+    "odds": 31,
+    "pKp": 0.697,
+    "pClear": 0.45,
+    "avgDarkHours": 12
+   }
+  ],
+  "rovaniemi": [
+   {
+    "month": 1,
+    "odds": 18,
+    "pKp": 0.595,
+    "pClear": 0.297,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 2,
+    "odds": 21,
+    "pKp": 0.645,
+    "pClear": 0.332,
+    "avgDarkHours": 11.6
+   },
+   {
+    "month": 3,
+    "odds": 36,
+    "pKp": 0.676,
+    "pClear": 0.532,
+    "avgDarkHours": 8.8
+   },
+   {
+    "month": 4,
+    "odds": 24,
+    "pKp": 0.639,
+    "pClear": 0.373,
+    "avgDarkHours": 3.3
+   },
+   {
+    "month": 5,
+    "odds": 0,
+    "pKp": 0.551,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.519,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.534,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 8,
+    "odds": 11,
+    "pKp": 0.596,
+    "pClear": 0.19,
+    "avgDarkHours": 1.5
+   },
+   {
+    "month": 9,
+    "odds": 29,
+    "pKp": 0.662,
+    "pClear": 0.433,
+    "avgDarkHours": 7.4
+   },
+   {
+    "month": 10,
+    "odds": 24,
+    "pKp": 0.62,
+    "pClear": 0.39,
+    "avgDarkHours": 10.7
+   },
+   {
+    "month": 11,
+    "odds": 14,
+    "pKp": 0.596,
+    "pClear": 0.237,
+    "avgDarkHours": 12
+   },
+   {
+    "month": 12,
+    "odds": 15,
+    "pKp": 0.532,
+    "pClear": 0.283,
+    "avgDarkHours": 12
+   }
+  ],
+  "whitehorse": [
+   {
+    "month": 1,
+    "odds": 27,
+    "pKp": 0.595,
+    "pClear": 0.452,
+    "avgDarkHours": 11.5
+   },
+   {
+    "month": 2,
+    "odds": 35,
+    "pKp": 0.645,
+    "pClear": 0.548,
+    "avgDarkHours": 10.4
+   },
+   {
+    "month": 3,
+    "odds": 40,
+    "pKp": 0.676,
+    "pClear": 0.59,
+    "avgDarkHours": 8.7
+   },
+   {
+    "month": 4,
+    "odds": 34,
+    "pKp": 0.639,
+    "pClear": 0.537,
+    "avgDarkHours": 6
+   },
+   {
+    "month": 5,
+    "odds": 10,
+    "pKp": 0.551,
+    "pClear": 0.181,
+    "avgDarkHours": 1.1
+   },
+   {
+    "month": 6,
+    "odds": 0,
+    "pKp": 0.519,
+    "pClear": 0,
+    "avgDarkHours": 0
+   },
+   {
+    "month": 7,
+    "odds": 0,
+    "pKp": 0.534,
+    "pClear": 0.055,
+    "avgDarkHours": 0.2
+   },
+   {
+    "month": 8,
+    "odds": 27,
+    "pKp": 0.596,
+    "pClear": 0.461,
+    "avgDarkHours": 4.7
+   },
+   {
+    "month": 9,
+    "odds": 37,
+    "pKp": 0.662,
+    "pClear": 0.557,
+    "avgDarkHours": 8.3
+   },
+   {
+    "month": 10,
+    "odds": 27,
+    "pKp": 0.62,
+    "pClear": 0.432,
+    "avgDarkHours": 9.8
+   },
+   {
+    "month": 11,
+    "odds": 21,
+    "pKp": 0.596,
+    "pClear": 0.36,
+    "avgDarkHours": 11.5
+   },
+   {
+    "month": 12,
+    "odds": 21,
+    "pKp": 0.532,
+    "pClear": 0.39,
+    "avgDarkHours": 11.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+.spots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+
+.spot {
+  list-style: none;
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+  padding: var(--space-4) var(--space-6);
+}
+
+.spot h3 {
+  margin-bottom: var(--space-1);
+}
+
+.spotNum {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-inline-end: var(--space-2);
+  border-radius: 50%;
+  background: var(--night-700);
+  color: var(--aurora);
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.1em;
+}
+
+.tonight {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--aurora);
+}
+
+.travel {
+  font-size: var(--text-sm);
+  color: var(--ice-faint);
+}
+
+.webcams {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.embedGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 760px) {
+  .embedGrid {
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  }
+}
+
+.embed {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+}
+
+.embedCaption {
+  font-size: var(--text-sm);
+  color: var(--ice-dim);
+}
+
+.linkList {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.linkList li {
+  list-style: none;
+}
+
+.tourList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.tour {
+  list-style: none;
+}
+
+.tour a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+  padding: var(--space-3) var(--space-4);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-tile) ease,
+    transform var(--duration-tile) var(--ease-tile);
+}
+
+.tour a:hover,
+.tour a:focus-visible {
+  background: var(--surface-tile-hover);
+  transform: scale(1.01);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour a:hover,
+  .tour a:focus-visible {
+    transform: none;
+  }
+}
+
+.provider {
+  font-size: var(--text-sm);
+  color: var(--ice-faint);
+  white-space: nowrap;
+}
+
+.faq {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.faq h3 {
+  margin-bottom: var(--space-1);
+}
+
+.faq p {
+  color: var(--ice-dim);
+}
+
+.fullYear {
+  margin-top: var(--space-4);
+}
+
+/* The shared string is lowercase ("full year overview"). */
+.fullYear a {
+  display: inline-block;
+}
+
+.fullYear a::first-letter {
+  text-transform: uppercase;
+}

@@ -1,0 +1,30 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  --tone: var(--aurora);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.item[data-level='G3'],
+.item[data-level='G4'],
+.item[data-level='G5'] {
+  --tone: var(--storm);
+}
+
+.kp {
+  color: var(--tone);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

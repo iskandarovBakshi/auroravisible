@@ -1,0 +1,97 @@
+.heading {
+  text-align: center;
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  list-style: none;
+  flex: 1 1 16rem;
+  min-width: 15rem;
+  /* Keeps an orphan wrapped card centered at a sane width
+     instead of stretching across the whole row. */
+  max-width: 26rem;
+}
+
+.card {
+  --accent: var(--aurora);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-tile) ease,
+    transform var(--duration-tile) var(--ease-tile);
+}
+
+.card:hover,
+.card:focus-visible {
+  background: var(--surface-tile-hover);
+  transform: scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .card:focus-visible {
+    transform: none;
+  }
+}
+
+.green { --accent: var(--aurora); }
+.blue { --accent: var(--compare-b); }
+.violet { --accent: var(--violet); }
+.magenta { --accent: var(--storm); }
+
+.iconTile {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  color: var(--ice-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-size: var(--text-lg);
+}

@@ -1,0 +1,73 @@
+.scroll {
+  border-radius: var(--radius-tile);
+  background: var(--surface-tile);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-base);
+}
+
+/* Narrow phones: each measure becomes a label line over the two values,
+   so long labels get the full width instead of a squeezed first column. */
+@media (max-width: 30rem) {
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table th,
+  .table td {
+    padding-inline: var(--space-4);
+    border-bottom: 0;
+  }
+
+  .table thead td {
+    display: none;
+  }
+
+  .table .rowLabel {
+    grid-column: 1 / -1;
+    max-width: none;
+    padding-block-end: 0;
+  }
+}
+
+.table th,
+.table td {
+  text-align: start;
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.table tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table thead th {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  padding-block-start: var(--space-6);
+}
+
+.rowLabel {
+  color: var(--ice-faint);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  max-width: 14rem;
+}
+
+.winner {
+  color: var(--aurora);
+  font-weight: 600;
+}

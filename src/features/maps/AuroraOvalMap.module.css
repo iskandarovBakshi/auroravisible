@@ -1,0 +1,209 @@
+.figure {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.disc {
+  container: oval / inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--night-950); /* the sea; land is the <img> layer */
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--hairline), 0 30px 80px -40px rgb(94 240 168 / 0.25);
+}
+
+.land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+
+
+/* Orientation labels: present but quiet, the oval and markers lead. */
+.region,
+.circleLabel {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  fill: var(--ice-faint);
+  pointer-events: none;
+}
+
+.region {
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  fill-opacity: 0.55;
+  dominant-baseline: central;
+}
+
+.circleLabel {
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  fill-opacity: 0.5;
+}
+
+.graticule {
+  fill: none;
+  stroke: var(--ice-faint);
+  stroke-opacity: 0.3;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 8;
+}
+
+/* Oval brightness steps: one hue, rising opacity (sequential ramp). */
+.bin0,
+.bin1,
+.bin2,
+.bin3 {
+  fill: var(--aurora);
+}
+
+.bin0 { fill-opacity: 0.4; }
+.bin1 { fill-opacity: 0.65; }
+.bin2 { fill-opacity: 0.88; }
+.bin3 { fill: var(--aurora-core); fill-opacity: 0.95; }
+
+.daylight {
+  fill: var(--ice);
+  fill-opacity: 0.09;
+}
+
+.marker {
+  fill: var(--marker-tone);
+  stroke: var(--night-950);
+  stroke-width: 3;
+}
+
+/* Marker tone = tonight's cloud at that destination. */
+.toneClear { --marker-tone: var(--aurora); }
+.toneMixed { --marker-tone: var(--ice-dim); }
+.toneCloudy { --marker-tone: var(--ice-faint); }
+.toneUnknown { --marker-tone: var(--ice-dim); }
+
+/* Each destination dot links to its page; the label is part of the target. */
+.markerLink {
+  cursor: pointer;
+  outline: none;
+}
+
+.markerLabel {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 600;
+  dominant-baseline: central;
+  fill: var(--ice-dim);
+  paint-order: stroke;
+  stroke: var(--night-950);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  transition: fill var(--duration-fast) var(--ease-out);
+}
+
+.leader {
+  stroke: var(--ice-faint);
+  stroke-opacity: 0.6;
+  stroke-width: 1.2;
+}
+
+.markerLink:hover .markerLabel,
+.markerLink:focus-visible .markerLabel {
+  fill: var(--ice);
+}
+
+.markerLink:hover .marker,
+.markerLink:focus-visible .marker {
+  stroke: var(--ice);
+}
+
+.markerLink:focus-visible .markerLabel {
+  text-decoration: underline;
+  text-decoration-color: var(--focus-ring);
+}
+
+/* Labels would render ~6px on small phones: keep the dots, drop the names. */
+@container oval (max-width: 360px) {
+  .markerLabel,
+  .leader {
+    display: none;
+  }
+}
+
+.cloudHalo {
+  fill: var(--ice);
+  fill-opacity: 0.22;
+}
+
+.rim {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 2;
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.credit {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ice-faint);
+}
+
+/* Map key: what the green, the pale wash and the dot colours mean. */
+.legend {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--ice-dim);
+}
+
+.legend li {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: 1.5rem;
+  height: 0.6rem;
+  border-radius: 3px;
+}
+
+.swatchAurora {
+  background: linear-gradient(to right, rgb(94 240 168 / 0.4), var(--aurora), var(--aurora-core));
+}
+
+.swatchDaylight {
+  background: rgb(233 238 248 / 0.18);
+  outline: 1px solid var(--hairline);
+}
+
+.dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--marker-tone);
+}
+
+.dotHalo {
+  box-shadow: 0 0 0 4px rgb(233 238 248 / 0.22);
+}

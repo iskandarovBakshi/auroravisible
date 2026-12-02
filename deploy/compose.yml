@@ -1,0 +1,38 @@
+# Runs on the server from /opt/stack/apps/aurora. TAG is set by the deploy workflow
+# (git sha); `latest` is the fallback for a manual `docker compose up -d`.
+services:
+  app:
+    image: ghcr.io/iskandarovbakshi/northernlights:${TAG:-latest}
+    # Optional (e.g. OPEN_METEO_API_KEY); the app runs without it.
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    # Loopback only: Caddy is the sole public entry point.
+    ports:
+      - "127.0.0.1:3000:3000"
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    # Host networking so ufw (not Docker's iptables rules) decides who can
+    # reach 80/443 — published container ports would bypass ufw.
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Shared across apps: /opt/stack/certs/<domain>/origin.{pem,key}
+      - /opt/stack/certs:/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:

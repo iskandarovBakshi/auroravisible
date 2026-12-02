@@ -1,0 +1,36 @@
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+  padding: var(--space-4) var(--space-6);
+}
+
+.item {
+  display: grid;
+  gap: 2px;
+}
+
+.value {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-lg);
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--ice-faint);
+}
+
+.note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ice-dim);
+}
+
+.alt {
+  font-size: 0.6em;
+  color: var(--ice-dim);
+}

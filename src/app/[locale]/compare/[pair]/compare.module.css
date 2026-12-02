@@ -1,0 +1,23 @@
+.verdict {
+  font-size: var(--text-lg);
+  color: var(--ice);
+  max-width: 44rem;
+}
+
+.prose {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-8);
+}
+
+.prose h3 {
+  margin-bottom: var(--space-2);
+}
+
+.links {
+  font-size: var(--text-sm);
+}
+
+.links a {
+  color: var(--ice-dim);
+}

@@ -1,0 +1,93 @@
+/* Design tokens — Arctic night, aurora as data. */
+:root {
+  /* Night sky: deep blue-violet, never black */
+  --night-950: #0b1020;
+  --night-900: #0f1426;
+  --night-800: #171e36;
+  --night-700: #222b4a;
+  --night-600: #313c63;
+
+  /* Ice: cool off-whites for text */
+  --ice: #e9eef8;
+  --ice-dim: #a6b2cd;
+  --ice-faint: #808ca8;
+
+  /* Aurora green: semantic "visible", also the sequential score ramp */
+  --aurora: #5ef0a8;
+  --aurora-deep: #47c28c;
+  /* Brightest core of the live aurora oval map */
+  --aurora-core: #b6ffd9;
+  /* Score ramp: green only where the answer is "go"; low scores fade to
+     slate so an "unlikely" night never reads as good news. Steps 3-5 meet
+     AA (4.5:1) on --surface-tile; 0-2 are for large numerals and bars. */
+  --score-5: #5ef0a8;
+  --score-4: #47c28c;
+  --score-3: #38966e;
+  --score-2: #8692ae;
+  --score-1: #6f7b98;
+  --score-0: #4a5474;
+
+  /* Storm magenta: reserved for Kp >= 5 geomagnetic storms, everywhere */
+  --storm: #e87bb8;
+
+  /* Amber: the factor holding tonight back (never a storm signal) */
+  --weak-spot: #f0b45e;
+
+  /* Second series color on compare charts (vs aurora green) */
+  --compare-b: #7aa7f0;
+
+  /* Violet accent (tour cards; echoes the verdict-panel gradient) */
+  --violet: #9b8cf0;
+
+  --focus-ring: #8ab8ff;
+
+  /* System fonts only: no web-font downloads before first paint */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Type scale (Elements of Typographic Style-ish, fluid) */
+  --text-sm: 0.875rem;
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --text-xl: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  --text-display: clamp(2.1rem, 1.4rem + 3.2vw, 3.6rem);
+  --text-score: clamp(3.4rem, 2.4rem + 4.5vw, 5.6rem);
+
+  --leading-tight: 1.12;
+  --leading-body: 1.62;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-section: clamp(3.5rem, 2.5rem + 4vw, 7rem);
+
+  /* Tiles (after Apple's product-page tiles; see docs/design-refs) */
+  --radius-tile: 1.75rem;
+  --radius-inset: 1rem; /* a tile nested inside a tile */
+  --radius-pill: 980px;
+  --surface-tile: #131a2e;
+  --surface-tile-hover: #1a2240;
+  --tile-pad: clamp(1.25rem, 3vw, 2rem);
+  --hairline: rgb(255 255 255 / 0.06);
+
+  /* Glass bars, menus and tooltips */
+  --glass-bg: rgb(15 20 38 / 0.72); /* --night-900 */
+  --glass-filter: saturate(180%) blur(20px);
+
+  --tracking-tight: -0.016em;
+  --tracking-caption: 0.011em;
+  --duration-tile: 300ms;
+  --ease-tile: cubic-bezier(0, 0, 0.5, 1);
+  --measure: 38rem;
+  --page-max: 82rem;
+  --page-gutter: clamp(1rem, 4vw, 2.5rem);
+  --tabbar-height: 3.5rem;
+
+  --duration-fast: 150ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

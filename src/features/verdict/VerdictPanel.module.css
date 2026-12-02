@@ -1,0 +1,82 @@
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--surface-tile);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* The aurora curtain: intensity driven by the actual score via --glow. */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -40% -10% auto;
+  height: 90%;
+  pointer-events: none;
+  opacity: calc(0.12 + var(--glow) * 0.88);
+  background:
+    radial-gradient(45% 55% at 22% 38%, rgba(94, 240, 168, calc(0.12 + var(--glow) * 0.33)), transparent 70%),
+    radial-gradient(38% 60% at 55% 30%, rgba(71, 194, 140, calc(0.08 + var(--glow) * 0.3)), transparent 70%),
+    radial-gradient(30% 50% at 82% 42%, rgba(132, 94, 240, calc(0.05 + var(--glow) * 0.17)), transparent 72%);
+  filter: blur(18px);
+  transform: skewY(-4deg);
+}
+
+.content {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.headline {
+  margin: 0;
+  max-width: 24ch;
+}
+
+.reason {
+  color: var(--ice-dim);
+  margin: var(--space-2) 0 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
+  gap: var(--space-8);
+  align-items: end;
+}
+
+.bestWindow {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ice);
+  margin: 0 0 var(--space-3);
+}
+
+.timelineLabel,
+.updated {
+  font-size: var(--text-sm);
+  color: var(--ice-faint);
+  margin: 0 0 var(--space-2);
+}
+
+.updated {
+  margin: var(--space-2) 0 0;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

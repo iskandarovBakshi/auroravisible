@@ -1,0 +1,200 @@
+/* Calendar heatmap beside its band key; stacked on narrow screens. */
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 720px) {
+  .layout {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.calendar {
+  min-width: 0;
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekdays {
+  margin-bottom: var(--space-2);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-caption);
+  text-align: center;
+  color: var(--ice-faint);
+}
+
+.grid {
+  margin: 0;
+  padding: 0;
+}
+
+.cell {
+  position: relative;
+  list-style: none;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 0.3rem 0.35rem;
+  border-radius: 0.6rem;
+  background: var(--tone);
+  color: var(--ink);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.storm {
+  --tone: var(--storm);
+  --ink: var(--night-950);
+}
+
+.active {
+  --tone: var(--aurora-deep);
+  --ink: var(--night-950);
+}
+
+.quiet {
+  --tone: var(--night-600);
+  --ink: var(--ice);
+}
+
+.date {
+  font-size: 0.62rem;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+.month {
+  text-transform: uppercase;
+}
+
+.kp {
+  place-self: center;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.25rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Today: a ring in the page color so it reads on every band. */
+.today {
+  box-shadow:
+    0 0 0 2px var(--night-950),
+    0 0 0 4px var(--ice);
+}
+
+.cell:hover {
+  transform: scale(1.08);
+  z-index: 5;
+}
+
+.cell:focus {
+  outline: none;
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+
+  .cell:hover {
+    transform: none;
+  }
+}
+
+/* Tap/hover tooltip; edge columns open inward. */
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: max-content;
+  max-width: 12rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-inset);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-filter);
+  color: var(--ice);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: left;
+  display: none;
+  pointer-events: none;
+}
+
+.tipStart .tip {
+  left: 0;
+  transform: none;
+}
+
+.tipEnd .tip {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.cell:hover .tip,
+.cell:focus .tip {
+  display: block;
+}
+
+/* Stacked (half-width column): calendar, then the key with bands side by side. */
+.stacked {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.keyInline {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: var(--space-4);
+}
+
+/* Band key: each meaning stated once. */
+.key {
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.keyItem dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ice);
+}
+
+.keyItem dd {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: calc(12px + var(--space-2));
+  font-size: var(--text-sm);
+  color: var(--ice-dim);
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tone);
+}

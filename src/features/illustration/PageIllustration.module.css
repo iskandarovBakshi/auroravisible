@@ -1,0 +1,64 @@
+/* A backdrop behind the header and first section; takes no layout space. */
+.band {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  height: clamp(22rem, 14rem + 22vw, 34rem);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+
+/* One opacity for the whole stack, so layers don't show through each other. */
+.layers {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+}
+
+.layers svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scrim that keeps the nav and h1 readable over the brightest aurora. */
+.band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(15 20 38 / 0.35),
+    transparent 70%
+  );
+}
+
+/* Animated as an HTML-level layer: the blur is rasterised once, then moved
+   on the GPU. Starts after first paint so it never competes with LCP. */
+.aurora {
+  /* The ribbons run 50 units past each side of the viewBox; let them show so
+     the drift never uncovers a hard edge. The band clips the overflow. */
+  overflow: visible;
+  transform-origin: 50% 40%;
+  will-change: transform;
+  animation: drift 18s ease-in-out 1s infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-1.5%) scaleY(0.96);
+  }
+  to {
+    transform: translateX(1.5%) scaleY(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+}

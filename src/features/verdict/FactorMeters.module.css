@@ -1,0 +1,108 @@
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 2.75rem;
+  align-items: center;
+  gap: var(--space-3);
+  list-style: none;
+  cursor: help;
+  border-radius: var(--radius-inset);
+}
+
+.name {
+  font-size: var(--text-sm);
+  color: var(--ice-dim);
+}
+
+.limiting .name {
+  color: var(--ice);
+  font-weight: 600;
+}
+
+.pct {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  color: var(--ice-dim);
+}
+
+.limiting .pct {
+  color: var(--weak-spot);
+  font-weight: 600;
+}
+
+.track {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--night-700);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ice-dim);
+  width: var(--w);
+}
+
+.limiting .fill {
+  background: var(--weak-spot);
+}
+
+/* Tooltip: CSS-only, shown on hover or keyboard focus. */
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-inset);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-filter);
+  color: var(--ice-dim);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    visibility var(--duration-fast);
+  pointer-events: none;
+}
+
+.tip strong {
+  color: var(--ice);
+}
+
+.row:hover .tip,
+.row:focus .tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.row:focus {
+  outline: none;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 6rem 1fr 2.5rem;
+  }
+}

@@ -1,0 +1,7 @@
+# pnpm settings. Dependency build scripts are blocked unless listed here.
+allowBuilds:
+  esbuild: true
+  # Transitive via mapshaper (build:maps only); not needed for its formats.
+  better-sqlite3: false
+  msgpackr-extract: false
+  fsevents: false

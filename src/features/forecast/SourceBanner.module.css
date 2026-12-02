@@ -1,0 +1,9 @@
+.banner {
+  border-inline-start: 3px solid var(--storm);
+  border-radius: var(--radius-inset);
+  background: var(--surface-tile);
+  padding: var(--space-3) var(--space-4);
+  color: var(--ice-dim);
+  font-size: var(--text-sm);
+  margin-block: var(--space-4);
+}
